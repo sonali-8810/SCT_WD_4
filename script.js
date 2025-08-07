@@ -39,18 +39,18 @@ tasks
 
     const content = document.createElement('div');
     content.className = 'task-content';
-    content.innerHTML =`
-    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleCompleted(${task.id})" />
+    content.innerHTML = `
+    <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleComplete(${task.id})" />
     <strong>${task.text}</strong>
     <div class="task-date">${task.date ? new Date(task.date).toLocaleString() : 'No due date'}</div>
-    <div class="priority".${task.priority}">Priority: ${task.priority}</div>
+    <div class="priority-${task.priority}">Priority: ${task.priority}</div>
     `;
 
     const actions = document.createElement('div');
     actions.className = 'task-actions';
     actions.innerHTML = `
-    <button onclick="editTask(${task.id})"> </button>
-    <button onclick="deleteTask(${task.id})"> </button>
+    <button onclick="editTask(${task.id})">Edit</button>
+    <button onclick="deleteTask(${task.id})">Delete</button>
     `;
 
     li.appendChild(content);
